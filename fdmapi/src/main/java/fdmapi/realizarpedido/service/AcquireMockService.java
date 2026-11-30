@@ -32,9 +32,15 @@ import com.fasterxml.jackson.databind.ObjectMapper;
 public class AcquireMockService {
   @Value("${acquiremock.webhook-secret:sua_chave_secreta_padrao}")
   private String webhookSecret;
-  private final String WEBHOOK_URL = "http://172.17.0.1:8081/fdm/webhook/acquiremock";
-  private final String REDIRECT_URL = "http://localhost:3000/payment/success";
-  private final String TICKET = "http://localhost:8000/api/create-invoice";
+  private final String WEBHOOK_URL =
+    "https://fossadasmarianas.duckdns.org/fdm/webhook/acquiremock";
+
+  private final String REDIRECT_URL =
+      "https://fossadasmarianas.duckdns.org/index.xhtml";
+
+  private final String TICKET =
+      "http://acquiremock:8000/api/create-invoice";
+      
   private final HttpClient httpClient = HttpClient.newHttpClient();
   private final ObjectMapper objectMapper = new ObjectMapper();
   private final RealizarPedidoService realizarPedidoService;
