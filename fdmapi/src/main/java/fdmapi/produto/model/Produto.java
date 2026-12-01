@@ -43,11 +43,7 @@ public class Produto {
     @JoinColumn(name = "produto_id")
     private final List<Sku> skus = new ArrayList<>();
 
-<<<<<<< Updated upstream
-    @OneToMany
-=======
-    @ManyToOne
->>>>>>> Stashed changes
+    @ManyToOne 
     @JoinColumn(name = "categoria_id")
     private Categoria categoria;
     
